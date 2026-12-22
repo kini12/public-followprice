@@ -8,6 +8,7 @@ from lxml import html
 import time
 import os
 import logging
+import csv
 from typing import Dict, List, Tuple
 import smtplib
 from email.mime.multipart import MIMEMultipart
