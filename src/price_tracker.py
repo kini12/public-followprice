@@ -8,6 +8,7 @@ from lxml import html
 import time
 import os
 import logging
+import csv
 from typing import Dict, List, Tuple
 import smtplib
 from email.mime.multipart import MIMEMultipart
@@ -241,13 +242,29 @@ class PriceTracker:
             # Add product information
             for product_name in self.products.keys():
                 if os.path.exists(self.csv_files[product_name]):
-                    df = pd.read_csv(self.csv_files[product_name])
-                    if len(df) > 0:
-                        current_price = df["price"].iloc[-1]
-                        product_name_display = df["product"].iloc[-1] if "product" in df.columns else product_name
-                        diff = differences.get(product_name, 0)
-                        message += f"Price of the day for {product_name_display} is: CHF {current_price}\n"
-                        message += f"Difference with yesterday: {diff}\n\n"
+                    # Read CSV file using basic file operations instead of pandas
+                    try:
+                        data = []
+                        with open(self.csv_files[product_name], 'r') as file:
+                            reader = csv.reader(file)
+                            header = next(reader)  # Skip header
+                            for row in reader:
+                                if len(row) >= 3:
+                                    data.append({
+                                        'date': row[0],
+                                        'name': row[1], 
+                                        'price': int(row[2])
+                                    })
+                        
+                        if len(data) > 0:
+                            current_price = data[-1]['price']
+                            product_name_display = data[-1]['name'] if 'name' in data[-1] else product_name
+                            diff = differences.get(product_name, 0)
+                            message += f"Price of the day for {product_name_display} is: CHF {current_price}\n"
+                            message += f"Difference with yesterday: {diff}\n\n"
+                    except Exception as e:
+                        logger.error(f"Error reading data for {product_name}: {str(e)}")
+                        message += f"Error retrieving data for {product_name}\n\n"
             
             # Create email message
             msg = MIMEMultipart()
