@@ -35,9 +35,7 @@ python src/main.py
 
 - `src/`: Source code directory
   - `price_tracker.py`: Main tracking logic
-  - `config.py`: Configuration handling
   - `main.py`: Entry point
-- `product's_price/`: Directory containing historical data and charts (legacy files)
 - `requirements.txt`: Python dependencies
 - `.env.example`: Example environment variables file
 

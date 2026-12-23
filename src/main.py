@@ -6,7 +6,6 @@ Main entry point for the price tracking application.
 """
 
 import sys
-import os
 from price_tracker import PriceTracker
 from config import load_email_config
 
@@ -16,16 +15,10 @@ def main():
         # Create tracker instance
         tracker = PriceTracker()
         
-        # Load email configuration from environment variables
+        # Load email configuration
         email_config = load_email_config()
         
-        # Check if email credentials are provided
-        if not email_config['username'] or not email_config['password']:
-            print("Warning: Email credentials not found in environment variables.")
-            print("Email reports will be disabled.")
-            email_config = None
-        
-        # Run the tracker
+        # Run the tracker with email configuration
         tracker.run(email_config)
         
         print("Price tracking completed successfully!")
