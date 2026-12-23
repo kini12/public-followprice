@@ -9,7 +9,7 @@ import time
 import os
 import logging
 import csv
-from typing import Dict, List, Tuple
+from typing import Dict, Tuple
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -157,7 +157,6 @@ class PriceTracker:
                                 })
             
             # Create individual charts for each product
-            chart_count = 1
             for product_name, product_data in data.items():
                 if len(product_data) > 0:
                     plt.figure(figsize=(20, 10))
@@ -185,7 +184,6 @@ class PriceTracker:
                     plt.close()
                     
                     logger.info(f"Created chart for {product_name}: {self.chart_files[product_name]}")
-                    chart_count += 1
                     
         except Exception as e:
             logger.error(f"Error creating charts: {str(e)}")
